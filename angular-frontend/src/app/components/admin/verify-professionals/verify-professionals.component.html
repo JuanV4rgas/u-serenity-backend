@@ -1,0 +1,99 @@
+<div class="verify-container">
+  <div class="verify-header">
+    <h1 class="text-3xl font-bold text-gray-900">Verificación de Profesionales</h1>
+    <p class="text-gray-600">Revisa y aprueba las solicitudes de profesionales</p>
+  </div>
+
+  <div *ngIf="error" class="alert-error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="success" class="alert-success">
+    {{ success }}
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Cargando solicitudes...</p>
+  </div>
+
+  <div *ngIf="!loading && pendingProfessionals.length === 0" class="empty-state">
+    <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>
+    <h3>No hay solicitudes pendientes</h3>
+    <p>Todas las solicitudes de profesionales han sido procesadas</p>
+  </div>
+
+  <div *ngIf="!loading && pendingProfessionals.length > 0" class="professionals-grid">
+    <div *ngFor="let professional of pendingProfessionals" class="professional-card">
+      <div class="card-header">
+        <div class="professional-avatar">
+          {{ professional.firstName?.charAt(0) }}{{ professional.lastName?.charAt(0) }}
+        </div>
+        <div class="professional-info">
+          <h3 class="professional-name">
+            {{ professional.firstName }} {{ professional.lastName }}
+          </h3>
+          <p class="professional-email">{{ professional.email }}</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="info-row">
+          <div class="info-label">
+            <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span>Especialidad:</span>
+          </div>
+          <span class="info-value">{{ professional.specialty || 'No especificada' }}</span>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Licencia:</span>
+          </div>
+          <span class="info-value">{{ professional.licenseNumber || 'No proporcionada' }}</span>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <svg class="info-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>Fecha de registro:</span>
+          </div>
+          <span class="info-value">{{ formatDate(professional.createdAt) }}</span>
+        </div>
+
+        <div *ngIf="professional.bio" class="bio-section">
+          <p class="bio-label">Biografía:</p>
+          <p class="bio-text">{{ professional.bio }}</p>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button 
+          (click)="rejectProfessional(professional.id)"
+          class="btn-reject">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+          Rechazar
+        </button>
+        <button 
+          (click)="approveProfessional(professional.id)"
+          class="btn-approve">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          Aprobar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

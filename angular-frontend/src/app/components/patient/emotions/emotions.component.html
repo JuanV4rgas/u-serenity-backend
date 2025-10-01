@@ -1,0 +1,122 @@
+<div class="min-h-screen bg-gray-50">
+  <app-navbar></app-navbar>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Registro Emocional</h1>
+        <p class="text-gray-600">Lleva un seguimiento de cómo te sientes cada día</p>
+      </div>
+      <button
+        (click)="showForm = !showForm"
+        class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-semibold"
+      >
+        {{ showForm ? 'Cancelar' : '+ Nueva Entrada' }}
+      </button>
+    </div>
+
+     New Entry Form 
+    <div *ngIf="showForm" class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">¿Cómo te sientes hoy?</h2>
+      <form (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3">Selecciona una emoción</label>
+          <div class="grid grid-cols-4 gap-3">
+            <button
+              *ngFor="let item of availableEmojis"
+              type="button"
+              (click)="selectEmoji(item.emoji)"
+              [class.ring-2]="newEntry.emoji === item.emoji"
+              [class.ring-indigo-600]="newEntry.emoji === item.emoji"
+              class="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition text-center"
+            >
+              <span class="text-4xl block mb-2">{{ item.emoji }}</span>
+              <span class="text-xs text-gray-600">{{ item.label }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="intensity" class="block text-sm font-medium text-gray-700 mb-2">
+            Intensidad: {{ newEntry.intensity }}/10
+          </label>
+          <input
+            type="range"
+            id="intensity"
+            [(ngModel)]="newEntry.intensity"
+            name="intensity"
+            min="0"
+            max="10"
+            class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+          />
+          <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>Muy bajo</span>
+            <span>Muy alto</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="note" class="block text-sm font-medium text-gray-700 mb-2">
+            Notas (opcional)
+          </label>
+          <textarea
+            id="note"
+            [(ngModel)]="newEntry.note"
+            name="note"
+            rows="3"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+            placeholder="¿Qué pasó hoy? ¿Cómo te sientes?"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition"
+        >
+          Guardar Entrada
+        </button>
+      </form>
+    </div>
+
+     Emotions History 
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">Historial</h2>
+
+      <div *ngIf="loading" class="text-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+      </div>
+
+      <div *ngIf="!loading && emotions.length === 0" class="text-center py-12 text-gray-500">
+        <p class="mb-4">No has registrado emociones aún</p>
+        <button
+          (click)="showForm = true"
+          class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+        >
+          Registrar Primera Emoción
+        </button>
+      </div>
+
+      <div *ngIf="!loading && emotions.length > 0" class="space-y-4">
+        <div
+          *ngFor="let emotion of emotions"
+          class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition"
+        >
+          <div class="flex items-start justify-between">
+            <div class="flex items-start space-x-4 flex-1">
+              <span class="text-5xl">{{ emotion.emoji }}</span>
+              <div class="flex-1">
+                <p class="text-sm text-gray-600 mb-2">{{ formatDate(emotion.createdAt) }}</p>
+                <p *ngIf="emotion.note" class="text-gray-700">{{ emotion.note }}</p>
+              </div>
+            </div>
+            <span [class]="getEmotionColor(emotion.intensity)" class="px-3 py-1 rounded-full text-sm font-semibold">
+              {{ emotion.intensity }}/10
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-emergency-button></app-emergency-button>
+</div>

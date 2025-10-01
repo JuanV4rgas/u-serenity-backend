@@ -1,0 +1,141 @@
+<div class="min-h-screen bg-gray-50">
+  <app-navbar></app-navbar>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Encuesta PHQ-9</h1>
+        <p class="text-gray-600">Cuestionario de salud del paciente para depresión</p>
+      </div>
+      <button
+        *ngIf="!showForm"
+        (click)="showForm = true"
+        class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-semibold"
+      >
+        + Nueva Encuesta
+      </button>
+    </div>
+
+     Survey Form 
+    <div *ngIf="showForm" class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">Durante las últimas 2 semanas...</h2>
+        <p class="text-gray-600">¿Con qué frecuencia le han molestado los siguientes problemas?</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="space-y-6">
+        <div *ngFor="let question of questions; let i = index" class="border-b border-gray-200 pb-6">
+          <p class="font-medium text-gray-900 mb-4">{{ i + 1 }}. {{ question.text }}</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <label
+              *ngFor="let option of options"
+              class="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition"
+              [class.ring-2]="surveyRequest[question.key as keyof PHQ9SurveyRequest] === option.value"
+              [class.ring-indigo-600]="surveyRequest[question.key as keyof PHQ9SurveyRequest] === option.value"
+            >
+              <input
+                type="radio"
+                [name]="question.key"
+                [value]="option.value"
+                [(ngModel)]="surveyRequest[question.key as keyof PHQ9SurveyRequest]"
+                class="mr-2"
+              />
+              <span class="text-sm">{{ option.label }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            type="submit"
+            [disabled]="submitting"
+            class="flex-1 bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+          >
+            {{ submitting ? 'Enviando...' : 'Enviar Encuesta' }}
+          </button>
+          <button
+            type="button"
+            (click)="showForm = false"
+            class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+
+     Survey History 
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">Historial de Encuestas</h2>
+
+      <div *ngIf="loading" class="text-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+      </div>
+
+      <div *ngIf="!loading && surveys.length === 0" class="text-center py-12 text-gray-500">
+        <p class="mb-4">No has completado ninguna encuesta PHQ-9</p>
+        <button
+          (click)="showForm = true"
+          class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+        >
+          Completar Primera Encuesta
+        </button>
+      </div>
+
+      <div *ngIf="!loading && surveys.length > 0" class="space-y-4">
+        <div *ngFor="let survey of surveys" class="border border-gray-200 rounded-lg p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-sm text-gray-600 mb-2">{{ formatDate(survey.createdAt) }}</p>
+              <p class="text-3xl font-bold text-gray-900">{{ survey.totalScore }}/27</p>
+            </div>
+            <span [class]="getSeverityColor(survey.severity)" class="px-4 py-2 rounded-full text-sm font-semibold">
+              {{ getSeverityLabel(survey.severity) }}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 text-center text-sm">
+            <div>
+              <p class="text-gray-600">Pregunta 1</p>
+              <p class="font-semibold">{{ survey.q1LittleInterest }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 2</p>
+              <p class="font-semibold">{{ survey.q2FeelingDown }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 3</p>
+              <p class="font-semibold">{{ survey.q3SleepProblems }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 4</p>
+              <p class="font-semibold">{{ survey.q4FeelingTired }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 5</p>
+              <p class="font-semibold">{{ survey.q5AppetiteProblems }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 6</p>
+              <p class="font-semibold">{{ survey.q6FeelingBad }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 7</p>
+              <p class="font-semibold">{{ survey.q7Concentration }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 8</p>
+              <p class="font-semibold">{{ survey.q8MovingSpeaking }}</p>
+            </div>
+            <div>
+              <p class="text-gray-600">Pregunta 9</p>
+              <p class="font-semibold">{{ survey.q9SelfHarm }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-emergency-button></app-emergency-button>
+</div>

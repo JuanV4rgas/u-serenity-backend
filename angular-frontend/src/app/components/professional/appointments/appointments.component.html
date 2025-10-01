@@ -1,0 +1,117 @@
+<div class="appointments-container">
+  <div class="appointments-header">
+    <h1 class="text-3xl font-bold text-gray-900">Gestión de Citas</h1>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon scheduled">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="stat-label">Próximas Citas</p>
+        <p class="stat-value">{{ getUpcomingCount() }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon completed">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="stat-label">Completadas</p>
+        <p class="stat-value">{{ getCompletedCount() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert-error">
+    {{ error }}
+  </div>
+
+  <div class="filters-section">
+    <div class="search-box">
+      <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input 
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Buscar por nombre o email del paciente..."
+        class="search-input">
+    </div>
+
+    <select 
+      [(ngModel)]="filterStatus"
+      (ngModelChange)="onFilterChange()"
+      class="filter-select">
+      <option value="ALL">Todas las citas</option>
+      <option value="SCHEDULED">Programadas</option>
+      <option value="COMPLETED">Completadas</option>
+      <option value="CANCELLED">Canceladas</option>
+    </select>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Cargando citas...</p>
+  </div>
+
+  <div *ngIf="!loading && filteredAppointments.length === 0" class="empty-state">
+    <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+    </svg>
+    <h3>No se encontraron citas</h3>
+    <p>No hay citas que coincidan con los filtros seleccionados</p>
+  </div>
+
+  <div *ngIf="!loading && filteredAppointments.length > 0" class="appointments-grid">
+    <div *ngFor="let appointment of filteredAppointments" class="appointment-card">
+      <div class="appointment-header">
+        <div>
+          <h3 class="appointment-patient">
+            {{ appointment.patient?.firstName }} {{ appointment.patient?.lastName }}
+          </h3>
+          <p class="appointment-email">{{ appointment.patient?.email }}</p>
+        </div>
+        <span [class]="'appointment-status ' + getStatusClass(appointment.status)">
+          {{ getStatusText(appointment.status) }}
+        </span>
+      </div>
+
+      <div class="appointment-details">
+        <div class="detail-item">
+          <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span>{{ formatDate(appointment.dateTime) }}</span>
+        </div>
+
+        <div *ngIf="appointment.notes" class="detail-item">
+          <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span>{{ appointment.notes }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="appointment.status === 'SCHEDULED'" class="appointment-actions">
+        <button 
+          (click)="completeAppointment(appointment.id)"
+          class="btn-complete">
+          Marcar Completada
+        </button>
+        <button 
+          (click)="cancelAppointment(appointment.id)"
+          class="btn-cancel">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+<div class="appointments-container">
+  <div class="appointments-header">
+    <h1 class="text-3xl font-bold text-gray-900">Mis Citas</h1>
+    <button 
+      (click)="openNewAppointmentModal()"
+      class="btn-primary">
+      Nueva Cita
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert-error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Cargando citas...</p>
+  </div>
+
+  <div *ngIf="!loading && appointments.length === 0" class="empty-state">
+    <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+    </svg>
+    <h3>No tienes citas programadas</h3>
+    <p>Agenda tu primera cita con un profesional</p>
+    <button (click)="openNewAppointmentModal()" class="btn-primary">
+      Agendar Cita
+    </button>
+  </div>
+
+  <div *ngIf="!loading && appointments.length > 0" class="appointments-grid">
+    <div *ngFor="let appointment of appointments" class="appointment-card">
+      <div class="appointment-header">
+        <div>
+          <h3 class="appointment-professional">
+            Dr. {{ appointment.professional?.firstName }} {{ appointment.professional?.lastName }}
+          </h3>
+          <p class="appointment-specialty">{{ appointment.professional?.specialty }}</p>
+        </div>
+        <span [class]="'appointment-status ' + getStatusClass(appointment.status)">
+          {{ getStatusText(appointment.status) }}
+        </span>
+      </div>
+
+      <div class="appointment-details">
+        <div class="detail-item">
+          <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span>{{ formatDate(appointment.dateTime) }}</span>
+        </div>
+
+        <div *ngIf="appointment.notes" class="detail-item">
+          <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span>{{ appointment.notes }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="appointment.status === 'SCHEDULED'" class="appointment-actions">
+        <button 
+          (click)="cancelAppointment(appointment.id)"
+          class="btn-cancel">
+          Cancelar Cita
+        </button>
+      </div>
+    </div>
+  </div>
+
+   Modal Nueva Cita 
+  <div *ngIf="showNewAppointmentModal" class="modal-overlay" (click)="closeNewAppointmentModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="text-2xl font-bold text-gray-900">Nueva Cita</h2>
+        <button (click)="closeNewAppointmentModal()" class="modal-close">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form (ngSubmit)="createAppointment()" class="modal-form">
+        <div class="form-group">
+          <label for="professional">Profesional *</label>
+          <select 
+            id="professional"
+            [(ngModel)]="newAppointment.professionalId"
+            name="professional"
+            required
+            class="form-control">
+            <option value="0">Selecciona un profesional</option>
+            <option *ngFor="let prof of professionals" [value]="prof.id">
+              Dr. {{ prof.firstName }} {{ prof.lastName }} - {{ prof.specialty }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dateTime">Fecha y Hora *</label>
+          <input 
+            type="datetime-local"
+            id="dateTime"
+            [(ngModel)]="newAppointment.dateTime"
+            name="dateTime"
+            required
+            class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notas (opcional)</label>
+          <textarea 
+            id="notes"
+            [(ngModel)]="newAppointment.notes"
+            name="notes"
+            rows="3"
+            placeholder="Describe brevemente el motivo de la consulta..."
+            class="form-control"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" (click)="closeNewAppointmentModal()" class="btn-secondary">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="loading">
+            {{ loading ? 'Creando...' : 'Crear Cita' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
