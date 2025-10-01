@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
-import type { HttpClient } from "@angular/common/http"
-import type { Observable } from "rxjs"
-import type { Appointment } from "../models/appointment.model"
+import  { HttpClient } from "@angular/common/http"
+import  { Observable } from "rxjs"
+import  { Appointment } from "../models/appointment.model"
 
 @Injectable({
   providedIn: "root",

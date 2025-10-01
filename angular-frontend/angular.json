@@ -56,7 +56,7 @@
               "buildTarget": "u-serenity-frontend:build:production"
             },
             "development": {
-              "buildTarget": "u-serenity-frontend:build:development"
+              "browserTarget": "u-serenity-frontend:build:production"
             }
           },
           "defaultConfiguration": "development"

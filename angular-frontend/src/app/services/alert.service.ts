@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
-import type { HttpClient } from "@angular/common/http"
-import type { Observable } from "rxjs"
-import type { Alert } from "../models/alert.model"
+import  { HttpClient } from "@angular/common/http"
+import  { Observable } from "rxjs"
+import  { Alert } from "../models/alert.model"
 
 @Injectable({
   providedIn: "root",

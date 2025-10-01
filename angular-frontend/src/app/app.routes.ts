@@ -49,16 +49,7 @@ export const routes: Routes = [
       {
         path: "appointments",
         loadComponent: () =>
-          import("./components/patient/appointments/appointments.component").then((m) => m.AppointmentsComponent),
-      },
-      {
-        path: "chat",
-        loadComponent: () => import("./components/patient/chat/chat.component").then((m) => m.ChatComponent),
-      },
-      {
-        path: "resources",
-        loadComponent: () =>
-          import("./components/shared/resources/resources.component").then((m) => m.ResourcesComponent),
+          import("./components/patient/appointments/appointments.component").then((m) => m.PatientAppointmentsComponent),
       },
     ],
   },
@@ -92,11 +83,6 @@ export const routes: Routes = [
           import("./components/professional/appointments/appointments.component").then(
             (m) => m.ProfessionalAppointmentsComponent,
           ),
-      },
-      {
-        path: "chat",
-        loadComponent: () =>
-          import("./components/professional/chat/chat.component").then((m) => m.ProfessionalChatComponent),
       },
       {
         path: "alerts",
