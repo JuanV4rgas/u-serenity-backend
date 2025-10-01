@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
-import type { HttpClient } from "@angular/common/http"
-import type { Observable } from "rxjs"
-import type { EmotionEntry, EmotionEntryRequest } from "../models/emotion.model"
+import  { HttpClient } from "@angular/common/http"
+import  { Observable } from "rxjs"
+import  { EmotionEntry, EmotionEntryRequest } from "../models/emotion.model"
 
 @Injectable({
   providedIn: "root",

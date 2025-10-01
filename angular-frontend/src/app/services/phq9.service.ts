@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
-import type { HttpClient } from "@angular/common/http"
-import type { Observable } from "rxjs"
-import type { PHQ9Survey, PHQ9SurveyRequest } from "../models/phq9.model"
+import  { HttpClient } from "@angular/common/http"
+import  { Observable } from "rxjs"
+import  { PHQ9Survey, PHQ9SurveyRequest } from "../models/phq9.model"
 
 @Injectable({
   providedIn: "root",

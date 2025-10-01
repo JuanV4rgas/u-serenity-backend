@@ -2,18 +2,26 @@ package com.userenity.dto;
 
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AppointmentRequest {
     @NotNull
     private Long professionalId;
-    
+
     @NotNull
     @Future
     private LocalDateTime scheduledAt;
-    
+
     private String notes;
 }

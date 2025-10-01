@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core"
-import type { HttpClient } from "@angular/common/http"
+import  { HttpClient } from "@angular/common/http"
 import { BehaviorSubject, type Observable, tap } from "rxjs"
-import type { AuthRequest, AuthResponse, RegisterRequest, UserRole } from "../models/user.model"
-import type { Router } from "@angular/router"
+import  { AuthRequest, AuthResponse, RegisterRequest, UserRole } from "../models/user.model"
+import  { Router } from "@angular/router"
 
 @Injectable({
   providedIn: "root",

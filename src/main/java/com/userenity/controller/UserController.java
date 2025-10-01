@@ -42,7 +42,7 @@ public class UserController {
     public ResponseEntity<Void> deactivateUser(@PathVariable Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        user.setIsActive(false);
+        user.setActive(false);
         userRepository.save(user);
         return ResponseEntity.ok().build();
     }
@@ -55,7 +55,7 @@ public class UserController {
         if (user.getRole() != UserRole.PROFESSIONAL) {
             return ResponseEntity.badRequest().build();
         }
-        user.setIsProfessionalVerified(true);
+        user.setProfessionalVerified(true);
         userRepository.save(user);
         return ResponseEntity.ok().build();
     }
