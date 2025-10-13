@@ -1,7 +1,7 @@
 import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
-import type { AdminService } from "../../../services/admin.service"
+import { AdminService } from "../../../services/admin.service"
 
 @Component({
   selector: "app-users",

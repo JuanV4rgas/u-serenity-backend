@@ -2,12 +2,12 @@ import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { RouterLink } from "@angular/router"
 import { NavbarComponent } from "../../shared/navbar/navbar.component"
-import type { AuthService } from "../../../services/auth.service"
-import type { AppointmentService } from "../../../services/appointment.service"
-import type { AlertService } from "../../../services/alert.service"
-import type { UserService } from "../../../services/user.service"
-import type { Appointment } from "../../../models/appointment.model"
-import type { Alert } from "../../../models/alert.model"
+import { AuthService } from "../../../services/auth.service"
+import { AppointmentService } from "../../../services/appointment.service"
+import { AlertService } from "../../../services/alert.service"
+import { UserService } from "../../../services/user.service"
+import { Appointment } from "../../../models/appointment.model"
+import { Alert } from "../../../models/alert.model"
 
 @Component({
   selector: "app-professional-dashboard",

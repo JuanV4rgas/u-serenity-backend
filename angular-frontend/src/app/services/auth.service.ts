@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core"
 import  { HttpClient } from "@angular/common/http"
-import { BehaviorSubject, type Observable, tap } from "rxjs"
+import { BehaviorSubject, Observable, tap } from "rxjs"
 import  { AuthRequest, AuthResponse, RegisterRequest, UserRole } from "../models/user.model"
 import  { Router } from "@angular/router"
 
@@ -28,8 +28,8 @@ export class AuthService {
         localStorage.setItem("token", response.token)
         localStorage.setItem("currentUser", JSON.stringify(response))
         this.currentUserSubject.next(response)
-      }),
-    )
+      })
+    );
   }
 
   login(request: AuthRequest): Observable<AuthResponse> {
@@ -38,8 +38,8 @@ export class AuthService {
         localStorage.setItem("token", response.token)
         localStorage.setItem("currentUser", JSON.stringify(response))
         this.currentUserSubject.next(response)
-      }),
-    )
+      })
+    );
   }
 
   logout(): void {
@@ -70,7 +70,9 @@ export class AuthService {
   }
 
   getCurrentUser(): AuthResponse | null {
-    return this.currentUserSubject.value
+    const stored = localStorage.getItem("currentUser");
+    if (stored) return JSON.parse(stored);
+    return null;
   }
 
   isAuthenticated(): boolean {

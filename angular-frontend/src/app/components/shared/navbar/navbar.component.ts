@@ -1,8 +1,8 @@
-import { Component, type OnInit } from "@angular/core"
+import { Component, OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
-import { type Router, RouterLink } from "@angular/router"
-import type { AuthService } from "../../../services/auth.service"
-import type { AuthResponse } from "../../../models/user.model"
+import { Router, RouterLink } from "@angular/router"
+import { AuthService } from "../../../services/auth.service"
+import { AuthResponse } from "../../../models/user.model"
 
 @Component({
   selector: "app-navbar",

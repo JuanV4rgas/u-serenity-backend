@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
 import  { HttpClient } from "@angular/common/http"
 import  { Observable } from "rxjs"
-import  { Appointment } from "../models/appointment.model"
+import  { Appointment, AppointmentRequest } from "../models/appointment.model"
 
 @Injectable({
   providedIn: "root",
@@ -12,13 +12,8 @@ export class AppointmentService {
 
   constructor(private http: HttpClient) {}
 
-  createAppointment(request: { professionalId: number; dateTime: string; notes: string }): Observable<Appointment> {
-    const appointmentRequest = {
-      professionalId: request.professionalId,
-      scheduledAt: request.dateTime,
-      notes: request.notes,
-    }
-    return this.http.post<Appointment>(`${this.apiUrl}`, appointmentRequest)
+  createAppointment(request: AppointmentRequest): Observable<Appointment> {
+    return this.http.post<Appointment>(`${this.apiUrl}`, request)
   }
 
   updateAppointment(appointmentId: number, newTime: string): Observable<Appointment> {

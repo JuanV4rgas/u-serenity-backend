@@ -6,6 +6,7 @@ com\userenity\service\ResourceService.class
 com\userenity\model\User.class
 com\userenity\service\EmotionService.class
 com\userenity\service\EmailService.class
+com\userenity\exception\GlobalExceptionHandler.class
 com\userenity\dto\PHQ9SurveyRequest$PHQ9SurveyRequestBuilder.class
 com\userenity\repository\AlertRepository.class
 com\userenity\USerenityApplication.class

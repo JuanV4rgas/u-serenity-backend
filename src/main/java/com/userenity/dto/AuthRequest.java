@@ -1,6 +1,6 @@
 package com.userenity.dto;
 
-import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,7 +15,7 @@ import lombok.Setter;
 @Builder
 public class AuthRequest {
     @NotBlank
-    @Email
+    @Pattern(regexp = ".*@.*", message = "El correo debe contener @")
     private String email;
 
     @NotBlank

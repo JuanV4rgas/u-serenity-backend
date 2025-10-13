@@ -40,8 +40,8 @@ public class AuthService {
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setRole(request.getRole());
-        user.setVerificationToken(UUID.randomUUID().toString());
-        user.setVerified(false);
+        user.setVerificationToken(null); // No verification
+        user.setVerified(true); // Marcar como verificado automáticamente
         user.setActive(true);
 
         // Professional-specific fields
@@ -53,8 +53,7 @@ public class AuthService {
 
         user = userRepository.save(user);
 
-        // Send verification email
-        emailService.sendVerificationEmail(user.getEmail(), user.getVerificationToken());
+        // No enviar correo de verificación
 
         // ✅ token con claims
         String token = jwtService.generateToken(

@@ -1,7 +1,7 @@
 import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
-import { type ActivatedRoute, type Router, RouterLink } from "@angular/router"
-import type { AuthService } from "../../../services/auth.service"
+import { ActivatedRoute, Router, RouterLink } from "@angular/router"
+import { AuthService } from "../../../services/auth.service"
 
 @Component({
   selector: "app-verify-email",

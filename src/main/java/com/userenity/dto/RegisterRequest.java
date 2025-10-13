@@ -1,7 +1,6 @@
     package com.userenity.dto;
 
     import com.userenity.model.UserRole;
-    import jakarta.validation.constraints.Email;
     import jakarta.validation.constraints.NotBlank;
     import jakarta.validation.constraints.NotNull;
     import jakarta.validation.constraints.Pattern;
@@ -17,25 +16,23 @@
     @AllArgsConstructor
     @Builder
     public class RegisterRequest {
-        @NotBlank
-        @Email
-        private String email;
+    @NotBlank
+    @Pattern(regexp = ".*@.*", message = "El correo debe contener @")
+    private String email;
 
-        @NotBlank
-        @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
-                message = "Password must be at least 8 characters with uppercase, number and special character")
-        private String password;
+    @NotBlank
+    private String password;
 
-        @NotBlank
-        private String firstName;
+    @NotBlank
+    private String firstName;
 
-        @NotBlank
-        private String lastName;
+    @NotBlank
+    private String lastName;
 
-        @NotNull
-        private UserRole role;
+    @NotNull
+    private UserRole role;
 
-        // For professionals
-        private String professionalLicense;
-        private String certificateUrl;
+    // For professionals
+    private String professionalLicense;
+    private String certificateUrl;
     }

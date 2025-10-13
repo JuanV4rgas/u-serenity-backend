@@ -1,9 +1,9 @@
 import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
-import type { AppointmentService } from "../../../services/appointment.service"
-import type { AuthService } from "../../../services/auth.service"
-import type { Appointment } from "../../../models/appointment.model"
+import { AppointmentService } from "../../../services/appointment.service"
+import { AuthService } from "../../../services/auth.service"
+import { Appointment } from "../../../models/appointment.model"
 
 @Component({
   selector: "app-professional-appointments",
@@ -31,19 +31,25 @@ export class ProfessionalAppointmentsComponent implements OnInit {
 
   loadAppointments(): void {
     this.loading = true
-    const userId = this.authService.getCurrentUserId()
+    const user = this.authService.getCurrentUser();
+    const userId = user?.userId;
 
-    this.appointmentService.getProfessionalAppointments(userId).subscribe({
-      next: (data) => {
-        this.appointments = data
-        this.applyFilters()
-        this.loading = false
-      },
-      error: (err) => {
-        this.error = "Error al cargar las citas"
-        this.loading = false
-      },
-    })
+    if (typeof userId === "number") {
+      this.appointmentService.getProfessionalAppointments(userId).subscribe({
+        next: (data) => {
+          this.appointments = data
+          this.applyFilters()
+          this.loading = false
+        },
+        error: (err) => {
+          this.error = "Error al cargar las citas"
+          this.loading = false
+        },
+      })
+    } else {
+      this.error = "No se pudo obtener el identificador del profesional";
+      this.loading = false;
+    }
   }
 
   applyFilters(): void {

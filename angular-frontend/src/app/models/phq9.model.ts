@@ -32,4 +32,5 @@ export interface PHQ9SurveyRequest {
   q7Concentration: number
   q8MovingSpeaking: number
   q9SelfHarm: number
+  [key: string]: number | string | undefined;
 }

@@ -3,26 +3,78 @@ import { CommonModule } from "@angular/common"
 import { RouterLink } from "@angular/router"
 import { NavbarComponent } from "../../shared/navbar/navbar.component"
 import { EmergencyButtonComponent } from "../../shared/emergency-button/emergency-button.component"
-import type { AuthService } from "../../../services/auth.service"
-import type { AppointmentService } from "../../../services/appointment.service"
-import type { EmotionService } from "../../../services/emotion.service"
-import type { Phq9Service } from "../../../services/phq9.service"
-import type { Appointment } from "../../../models/appointment.model"
-import type { EmotionEntry } from "../../../models/emotion.model"
-import type { PHQ9Survey } from "../../../models/phq9.model"
+import { AuthService } from "../../../services/auth.service"
+import { AppointmentService } from "../../../services/appointment.service"
+import { EmotionService } from "../../../services/emotion.service"
+import { Phq9Service } from "../../../services/phq9.service"
+import { Appointment } from "../../../models/appointment.model"
+import { EmotionEntry } from "../../../models/emotion.model"
+import { PHQ9Survey } from "../../../models/phq9.model"
+import { LucideAngularModule, Plus, User } from "lucide-angular"
+import { AppointmentCardComponent, AppointmentStatus } from "../../shared/appointment-card/appointment-card.component"
+import { BottomNavigationComponent } from "../../shared/bottom-navigation/bottom-navigation.component"
+
+interface MockAppointment {
+  professionalName: string;
+  date: string;
+  time: string;
+  status: AppointmentStatus;
+}
 
 @Component({
   selector: "app-dashboard",
   standalone: true,
-  imports: [CommonModule, RouterLink, NavbarComponent, EmergencyButtonComponent],
+  imports: [
+    CommonModule, 
+    RouterLink, 
+    NavbarComponent, 
+    EmergencyButtonComponent,
+    LucideAngularModule,
+    AppointmentCardComponent,
+    BottomNavigationComponent
+  ],
   templateUrl: "./dashboard.component.html",
   styleUrls: ["./dashboard.component.css"],
 })
+
 export class DashboardComponent implements OnInit {
   upcomingAppointments: Appointment[] = []
   recentEmotions: EmotionEntry[] = []
   latestSurvey: PHQ9Survey | null = null
   loading = true
+  userName = '';
+  
+  // Icons
+  Plus = Plus;
+  User = User;
+
+  // Mock data for demonstration
+  mockAppointments: MockAppointment[] = [
+    {
+      professionalName: "Dra. María García",
+      date: "Viernes, 4 de octubre",
+      time: "10:30 AM",
+      status: "Confirmada",
+    },
+    {
+      professionalName: "Dr. Carlos Rodríguez",
+      date: "Lunes, 7 de octubre",
+      time: "2:00 PM",
+      status: "Pendiente",
+    },
+    {
+      professionalName: "Dra. Ana López",
+      date: "Miércoles, 9 de octubre",
+      time: "4:15 PM",
+      status: "Confirmada",
+    },
+    {
+      professionalName: "Dr. Luis Martínez",
+      date: "Viernes, 11 de octubre",
+      time: "11:00 AM",
+      status: "Reagendada",
+    },
+  ];
 
   constructor(
     private authService: AuthService,
@@ -34,8 +86,22 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     const user = this.authService.getCurrentUser()
     if (user) {
+      this.userName = `${user.firstName} ${user.lastName}`;
       this.loadDashboardData(user.userId)
     }
+  }
+
+  onScheduleAppointment(): void {
+    // Navigate to schedule appointment or open modal
+    console.log('Schedule appointment clicked');
+  }
+
+  onModifyAppointment(appointment: MockAppointment): void {
+    console.log('Modify appointment:', appointment);
+  }
+
+  onCancelAppointment(appointment: MockAppointment): void {
+    console.log('Cancel appointment:', appointment);
   }
 
   loadDashboardData(patientId: number): void {

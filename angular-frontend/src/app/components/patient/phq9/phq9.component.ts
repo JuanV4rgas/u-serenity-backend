@@ -1,12 +1,12 @@
-import { Component, type OnInit } from "@angular/core"
+import { Component, OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
 import { RouterLink } from "@angular/router"
 import { NavbarComponent } from "../../shared/navbar/navbar.component"
 import { EmergencyButtonComponent } from "../../shared/emergency-button/emergency-button.component"
-import type { AuthService } from "../../../services/auth.service"
-import type { Phq9Service } from "../../../services/phq9.service"
-import type { PHQ9Survey, PHQ9SurveyRequest } from "../../../models/phq9.model"
+import { AuthService } from "../../../services/auth.service"
+import { Phq9Service } from "../../../services/phq9.service"
+import { PHQ9Survey, PHQ9SurveyRequest } from "../../../models/phq9.model"
 
 @Component({
   selector: "app-phq9",
@@ -21,7 +21,7 @@ export class Phq9Component implements OnInit {
   showForm = false
   submitting = false
 
-  surveyRequest: PHQ9SurveyRequest = {
+  surveyRequest: { [key: string]: any } = {
     q1LittleInterest: 0,
     q2FeelingDown: 0,
     q3SleepProblems: 0,
@@ -86,7 +86,7 @@ export class Phq9Component implements OnInit {
     this.submitting = true
     const user = this.authService.getCurrentUser()
     if (user) {
-      this.phq9Service.createSurvey(user.userId, this.surveyRequest).subscribe({
+      this.phq9Service.createSurvey(user.userId, this.surveyRequest as unknown as PHQ9SurveyRequest).subscribe({
         next: () => {
           this.showForm = false
           this.submitting = false

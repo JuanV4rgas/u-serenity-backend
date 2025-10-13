@@ -1,9 +1,7 @@
 package com.userenity.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -24,15 +22,10 @@ public class User {
     private Long id;
 
     @NotBlank
-    @Email
     @Column(unique = true, nullable = false)
     private String email;
 
     @NotBlank
-    @Pattern(
-        regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
-        message = "Password must be at least 8 characters with uppercase, number and special character"
-    )
     @Column(nullable = false)
     private String password;
 

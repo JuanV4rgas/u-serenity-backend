@@ -1,10 +1,10 @@
-import { Component, type OnInit } from "@angular/core"
+import { Component, OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
-import type { Router } from "@angular/router"
-import type { AppointmentService } from "../../../services/appointment.service"
-import type { AuthService } from "../../../services/auth.service"
-import type { Appointment } from "../../../models/appointment.model"
+import { Router } from "@angular/router"
+import { AppointmentService } from "../../../services/appointment.service"
+import { AuthService } from "../../../services/auth.service"
+import { Appointment } from "../../../models/appointment.model"
 
 @Component({
   selector: "app-patient-appointments",
@@ -20,9 +20,9 @@ export class PatientAppointmentsComponent implements OnInit {
   error = ""
   showNewAppointmentModal = false
 
-  newAppointment = {
+  newAppointment: import("../../../models/appointment.model").AppointmentRequest = {
     professionalId: 0,
-    dateTime: "",
+    scheduledAt: "",
     notes: "",
   }
 
@@ -39,18 +39,24 @@ export class PatientAppointmentsComponent implements OnInit {
 
   loadAppointments(): void {
     this.loading = true
-    const userId = this.authService.getCurrentUserId()
+    const user = this.authService.getCurrentUser();
+    const userId = user?.userId;
 
-    this.appointmentService.getPatientAppointments(userId).subscribe({
-      next: (data) => {
-        this.appointments = data
-        this.loading = false
-      },
-      error: (err) => {
-        this.error = "Error al cargar las citas"
-        this.loading = false
-      },
-    })
+    if (typeof userId === "number") {
+      this.appointmentService.getPatientAppointments(userId).subscribe({
+        next: (data) => {
+          this.appointments = data
+          this.loading = false
+        },
+        error: (err) => {
+          this.error = "Error al cargar las citas"
+          this.loading = false
+        },
+      })
+    } else {
+      this.error = "No se pudo obtener el usuario actual"
+      this.loading = false
+    }
   }
 
   loadProfessionals(): void {
@@ -72,13 +78,13 @@ export class PatientAppointmentsComponent implements OnInit {
     this.showNewAppointmentModal = false
     this.newAppointment = {
       professionalId: 0,
-      dateTime: "",
+      scheduledAt: "",
       notes: "",
     }
   }
 
   createAppointment(): void {
-    if (!this.newAppointment.professionalId || !this.newAppointment.dateTime) {
+  if (!this.newAppointment.professionalId || !this.newAppointment.scheduledAt) {
       this.error = "Por favor completa todos los campos requeridos"
       return
     }

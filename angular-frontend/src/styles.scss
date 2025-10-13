@@ -1,0 +1,29 @@
+/**
+ * U-Serenity Angular Material Theme
+ * Primary: #6A0DAD (Purple)
+ * Background: #fff
+ */
+
+ 
+@use '@angular/material' as mat;
+
+$u-serenity-primary: mat.define-palette(mat.$deep-purple-palette, 800, 500, 900);
+$u-serenity-accent: mat.define-palette(mat.$purple-palette, 400);
+$u-serenity-warn: mat.define-palette(mat.$red-palette);
+
+$u-serenity-theme: mat.define-light-theme((
+  color: (
+    primary: $u-serenity-primary,
+    accent: $u-serenity-accent,
+    warn: $u-serenity-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($u-serenity-theme);
+
+body {
+  background: #fff;
+  color: #222;
+}

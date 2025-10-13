@@ -22,6 +22,9 @@ yarn-error.log*
 # vercel
 .vercel
 
-# typescript
+# TypeScript / Next.js
 *.tsbuildinfo
 next-env.d.ts
+
+# Angular frontend
+angular-frontend/node_modules/

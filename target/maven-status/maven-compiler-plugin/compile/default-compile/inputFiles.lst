@@ -1,47 +1,48 @@
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\AuthResponse.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\ResourceType.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\ResourceService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\AppointmentStatus.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\AlertRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\PHQ9SurveyRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\Appointment.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\ChatMessage.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\UserRole.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\AppointmentService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\AppointmentController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\PHQ9SurveyRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\EmotionEntry.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\AuthController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\AuthService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\User.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\EmotionEntryRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\security\JwtService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\RegisterRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\ChatController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\ChatMessageRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\ChatMessageRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\AuthRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\PHQ9Service.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\security\JwtAuthenticationFilter.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\EmotionController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\Resource.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\AlertService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\config\SecurityConfig.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\Alert.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\USerenityApplication.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\UserController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\dto\AppointmentRequest.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\EmotionEntryRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\EmotionService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\ChatService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\ResourceRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\UserRepository.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\AlertType.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\DepressionSeverity.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\model\PHQ9Survey.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\service\EmailService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\security\CustomUserDetailsService.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\AlertController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\ResourceController.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\controller\PHQ9Controller.java
-C:\Users\juanv\OneDrive\Documentos\DesarrolloWeb\u-serenity-backend\src\main\java\com\userenity\repository\AppointmentRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\AlertRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\exception\GlobalExceptionHandler.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\AlertType.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\config\SecurityConfig.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\User.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\EmotionEntry.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\security\CustomUserDetailsService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\USerenityApplication.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\AuthResponse.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\DepressionSeverity.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\ChatMessageRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\ChatMessageRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\EmotionEntryRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\AppointmentService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\EmailService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\PHQ9Service.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\AuthRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\RegisterRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\AppointmentRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\AuthController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\EmotionEntryRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\ResourceType.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\AuthService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\ChatController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\security\JwtService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\ChatMessage.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\UserRole.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\AppointmentController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\EmotionController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\Alert.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\UserController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\ResourceController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\AppointmentStatus.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\PHQ9Survey.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\security\JwtAuthenticationFilter.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\PHQ9SurveyRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\UserRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\ResourceService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\Resource.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\PHQ9SurveyRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\dto\AppointmentRequest.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\AlertService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\EmotionService.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\model\Appointment.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\PHQ9Controller.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\repository\ResourceRepository.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\controller\AlertController.java
+C:\Users\thoma\Desktop\Universidad\Quinto Semestre\Proyecto IT\Aplicacion\u-serenity-backend\src\main\java\com\userenity\service\ChatService.java

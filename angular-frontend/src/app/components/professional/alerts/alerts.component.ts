@@ -2,8 +2,8 @@ import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { RouterLink } from "@angular/router"
 import { NavbarComponent } from "../../shared/navbar/navbar.component"
-import type { AlertService } from "../../../services/alert.service"
-import type { Alert } from "../../../models/alert.model"
+import { AlertService } from "../../../services/alert.service"
+import { Alert } from "../../../models/alert.model"
 
 @Component({
   selector: "app-alerts",

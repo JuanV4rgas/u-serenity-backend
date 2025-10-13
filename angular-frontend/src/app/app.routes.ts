@@ -1,5 +1,5 @@
-import type { Routes } from "@angular/router"
-import { authGuard } from "./guards/auth.guard"
+import { Routes } from "@angular/router"
+import { AuthGuard } from "./guards/auth.guard"
 import { roleGuard } from "./guards/role.guard"
 
 export const routes: Routes = [
@@ -29,7 +29,7 @@ export const routes: Routes = [
   },
   {
     path: "patient",
-    canActivate: [authGuard, roleGuard],
+    canActivate: [AuthGuard, roleGuard],
     data: { role: "PATIENT" },
     children: [
       {
@@ -51,11 +51,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import("./components/patient/appointments/appointments.component").then((m) => m.PatientAppointmentsComponent),
       },
+      {
+        path: "home",
+        canActivate: [AuthGuard],
+        loadComponent: () => import("./components/patient/home/home.component").then((m) => m.HomeComponent),
+      },
     ],
   },
   {
     path: "professional",
-    canActivate: [authGuard, roleGuard],
+    canActivate: [AuthGuard, roleGuard],
     data: { role: "PROFESSIONAL" },
     children: [
       {
@@ -92,7 +97,7 @@ export const routes: Routes = [
   },
   {
     path: "admin",
-    canActivate: [authGuard, roleGuard],
+    canActivate: [AuthGuard, roleGuard],
     data: { role: "ADMIN" },
     children: [
       {
