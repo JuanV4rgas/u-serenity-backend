@@ -28,3 +28,9 @@ next-env.d.ts
 
 # Angular frontend
 angular-frontend/node_modules/
+
+# Angular cache
+angular-frontend/.angular/cache
+
+# Backend jar
+target/*.jar
